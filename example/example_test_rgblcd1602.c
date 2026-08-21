@@ -22,7 +22,7 @@ int main(void) {
     gpio_pull_up(LCD_SDA_PIN);
     gpio_pull_up(LCD_SCL_PIN);
 
-    if (!pico_dfrobot_rgblcd1602_init(
+    if (!rgblcd1602_init(
             &rgblcd1602_state,
             LCD_I2C_PORT,
             LCD_RGB_ADDRESS,
@@ -35,11 +35,19 @@ int main(void) {
         }
     }
 
-    printf("DFRobot RGB LCD1602 scaffold initialised\n");
-    for (int i = 0; i < 3; ++i) {
+    rgblcd1602_clear(&rgblcd1602_state);
+    rgblcd1602_set_backlight(&rgblcd1602_state, true);
+    rgblcd1602_set_color(&rgblcd1602_state, RGBLCD1602_GREEN);
+
+    rgblcd1602_set_cursor(&rgblcd1602_state, 0, 0);
+    rgblcd1602_write_string(&rgblcd1602_state, "RGB LCD1602");
+    rgblcd1602_set_cursor(&rgblcd1602_state, 0, 1);
+    rgblcd1602_write_buffer(&rgblcd1602_state, "Pico C API", 10);
+
+    for (int i = 0; i < 10; ++i) {
         sleep_ms(1000);
     }
 
-    pico_dfrobot_rgblcd1602_deinit(&rgblcd1602_state);
+    rgblcd1602_deinit(&rgblcd1602_state);
     return 0;
 }
